@@ -19,7 +19,9 @@ html {
 }
 
 body {
+    width: 100%;
     min-width: 320px;
+    overflow-x: hidden;
     background: var(--paper);
     color: var(--ink);
     font-family: Georgia, "Times New Roman", serif;
@@ -36,7 +38,7 @@ a {
 }
 
 .navbar {
-    width: min(1120px, calc(100% - 48px));
+    width: min(1600px, calc(100% - 64px));
     height: 78px;
     margin: 0 auto;
     display: flex;
@@ -151,16 +153,16 @@ a {
 .hero,
 .page-hero {
     position: relative;
-    width: min(1120px, calc(100% - 48px));
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
     overflow: hidden;
 }
 
 .hero {
-    min-height: 455px;
+    min-height: clamp(455px, calc(100vh - 78px), 820px);
     display: flex;
     align-items: center;
-    padding: 64px 8%;
+    padding: 64px max(8%, calc((100% - 1600px) / 2));
     background:
         linear-gradient(90deg, rgba(52, 40, 32, 0.82), rgba(52, 40, 32, 0.08)),
         url("assets/images/quartos/apartamento-deluxe/80c4db6b-ea21-4ab7-9162-6ce28959d09b.JPG") center 55%/cover no-repeat;
@@ -203,7 +205,7 @@ a {
 .site-footer {
     width: 100%;
     margin-top: 16px;
-    padding: 0 max(24px, calc((100% - 1120px) / 2));
+    padding: 0 max(32px, calc((100% - 1600px) / 2));
     background: var(--ink);
     color: white;
 }
@@ -418,7 +420,7 @@ a {
 .content-section,
 .about,
 .rooms-preview {
-    width: min(1120px, calc(100% - 48px));
+    width: min(1600px, calc(100% - 64px));
     margin: 0 auto;
 }
 
@@ -485,7 +487,7 @@ a {
 
 .history-inner {
     display: grid;
-    width: min(1120px, 100%);
+    width: min(1600px, 100%);
     grid-template-columns: 0.9fr 1.1fr;
     gap: 64px;
     align-items: center;
@@ -650,7 +652,7 @@ a {
 
 .guest-rating-inner {
     display: grid;
-    width: min(1120px, 100%);
+    width: min(1600px, 100%);
     grid-template-columns: 0.65fr 1.35fr;
     gap: 48px;
     align-items: center;
@@ -788,7 +790,7 @@ a {
 
 .values {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 }
@@ -929,7 +931,7 @@ a {
 }
 
 .booking-strip {
-    width: min(1120px, calc(100% - 48px));
+    width: min(1600px, calc(100% - 64px));
     min-height: 104px;
     margin: 0 auto 16px;
     display: grid;
@@ -1044,13 +1046,15 @@ a {
 
 @media (max-width: 900px) {
     .navbar,
-    .hero,
     .page-hero,
     .content-section,
     .about,
     .rooms-preview,
     .booking-strip {
         width: calc(100% - 32px);
+    }
+    .hero {
+        width: 100%;
     }
 
     .navbar {
@@ -1064,6 +1068,8 @@ a {
     .nav-links {
         order: 3;
         width: 100%;
+        flex-wrap: wrap;
+        row-gap: 4px;
         justify-content: center;
     }
 
@@ -1127,13 +1133,15 @@ a {
 
 @media (max-width: 600px) {
     .navbar,
-    .hero,
     .page-hero,
     .content-section,
     .about,
     .rooms-preview,
     .booking-strip {
         width: calc(100% - 20px);
+    }
+    .hero {
+        width: 100%;
     }
 
     .logo {
@@ -1152,7 +1160,7 @@ a {
     }
 
     .nav-links {
-        gap: 18px;
+        gap: 4px clamp(10px, 3vw, 18px);
     }
 
     .nav-links a {
@@ -1163,7 +1171,7 @@ a {
         min-height: 40px;
         padding: 8px 12px;
         font-size: 9px;
-}
+    }
 
     .hero {
         min-height: 410px;

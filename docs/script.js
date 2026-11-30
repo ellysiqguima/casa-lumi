@@ -38,7 +38,11 @@ document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
         activeIndex = (index + thumbnails.length) % thumbnails.length;
         const activeThumbnail = thumbnails[activeIndex];
         mainImage.src = activeThumbnail.dataset.src;
-        mainImage.alt = activeThumbnail.dataset.alt || "Apartamento Deluxe";
+        const altOriginal = activeThumbnail.dataset.alt || "Apartamento Deluxe";
+        const selectedLanguage = document.querySelector("#language-select")?.value || "pt";
+        mainImage.alt = selectedLanguage === "pt"
+            ? altOriginal
+            : (languageTranslations[selectedLanguage]?.[altOriginal] || altOriginal);
         counter.textContent = `${activeIndex + 1} / ${thumbnails.length}`;
 
         thumbnails.forEach((thumbnail, thumbnailIndex) => {
@@ -69,6 +73,10 @@ document.querySelectorAll("[data-image-gallery]").forEach((gallery) => {
 
 const languageTranslations = {
     it: {
+        "Idioma": "Lingua",
+        "Foto: Evillz ·": "Foto: Evillz ·",
+        "“Piazza del Duomo, Lecce” · Foto:": "“Piazza del Duomo, Lecce” · Foto:",
+        "“Crystal clear water of Salento” por": "“Acque cristalline del Salento” di",
         "Sobre": "Chi siamo", "Quartos": "Camere", "Comodidades": "Servizi", "Contactos": "Contatti", "Contactar": "Contattaci",
         "Consultar disponibilidade": "Verifica disponibilita", "Conhecer a estadia": "Scopri la struttura", "Ver acomodações": "Vedi alloggi",
         "Ver comodidades": "Vedi i servizi", "Explore": "Esplora", "Encontre-nos": "Dove siamo", "A casa": "La casa",
@@ -127,9 +135,69 @@ const languageTranslations = {
         "Acomodações | Cavour Luxury Rooms, Lecce": "Alloggi | Cavour Luxury Rooms, Lecce",
         "A casa | Cavour Luxury Rooms, Lecce": "La casa | Cavour Luxury Rooms, Lecce",
         "Comodidades | Cavour Luxury Rooms, Lecce": "Servizi | Cavour Luxury Rooms, Lecce",
-        "Contactos | Cavour Luxury Rooms, Lecce": "Contatti | Cavour Luxury Rooms, Lecce"
+        "Contactos | Cavour Luxury Rooms, Lecce": "Contatti | Cavour Luxury Rooms, Lecce",
+        "Crianças e camas": "Bambini e letti",
+        "Todas as crianças são bem-vindas. A partir dos 6 anos aplicam-se tarifas de adulto. Para crianças com menos de 6 anos, selecione uma tarifa com a ocupação infantil indicada para garantir o preço correto.": "Tutti i bambini sono i benvenuti. Dai 6 anni si applicano le tariffe per adulti. Per i bambini sotto i 6 anni, seleziona una tariffa con l'indicazione della presenza di bambini per ottenere il prezzo corretto.",
+        "Dos 0 aos 2 anos, há berço mediante pedido por € 10 por criança, por noite. O valor não está incluído no total e é pago durante a estadia. A disponibilidade e o número de berços dependem da opção selecionada. Não há camas extra; todos os berços estão sujeitos a disponibilidade.": "Dai 0 ai 2 anni è disponibile una culla su richiesta a € 10 per bambino a notte. Il valore non è incluso nel totale e viene pagato durante il soggiorno. Disponibilità e numero delle culle dipendono dall'opzione selezionata. Non sono disponibili letti aggiuntivi; tutte le culle sono soggette a disponibilità.",
+        "Não é permitido fumar, nem realizar festas ou eventos. O período de repouso é das 00:00 às 08:00; pedimos aos hóspedes que não façam barulho durante esse horário.": "Non è consentito fumare né organizzare feste o eventi. Il periodo di riposo è dalle 00:00 alle 08:00; chiediamo agli ospiti di non fare rumore in tale orario.",
+        "As condições variam consoante o tipo de alojamento. Consulte as": "Le condizioni variano in base al tipo di alloggio. Consulta",
+        "condições aplicáveis a cada opção": "le condizioni applicabili a ciascuna opzione",
+        "ao selecionar a sua estadia.": "quando selezioni il tuo soggiorno.",
+        "Nota de 9,8/10 no Booking.com, informada para o alojamento.": "Valutazione di 9,8/10 su Booking.com, indicata per la struttura.",
+        "A poucos minutos a pé do Cavour Luxury Rooms, mergulhe nos dois maiores ícones da cidade:.": "A pochi minuti a piedi dal Cavour Luxury Rooms, scopri i due principali simboli della città:",
+        "Conhecida como a \"Florença do Sul\", Lecce encanta pela sua história milenar — das raízes romanas ao esplendor dos séculos XVII e XVIII, quando a pedra calcária dourada local deu vida ao inconfundível Barroco Leccese.": "Nota come la \"Firenze del Sud\", Lecce affascina con la sua storia millenaria — dalle radici romane allo splendore dei secoli XVII e XVIII, quando la locale pietra calcarea dorata diede vita al caratteristico Barocco Leccese.",
+        "Piazza del Duomo:": "Piazza del Duomo:",
+        "Basílica de Santa Croce:": "Basilica di Santa Croce:",
+        "1 cama de casal grande e 1 sofá-cama na sala de estar.": "1 letto matrimoniale queen-size e 1 divano letto nel soggiorno.",
+        "1 cama de casal grande e 1 futon.": "1 letto matrimoniale queen-size e 1 futon.",
+        "70 m² · apartamento completo · recomendado para 2 adultos e 2 crianças.": "70 m² · appartamento completo · consigliato per 2 adulti e 2 bambini.",
+        "25 m² · vista para a cidade · recomendado para até 3 pessoas.": "25 m² · vista sulla città · consigliato fino a 3 persone.",
+        "Navegação do rodapé": "Navigazione del piè di pagina",
+        "Fotos do Apartamento Deluxe": "Foto dell'Appartamento Deluxe",
+        "Fotos do Quarto Queen Deluxe": "Foto della Camera Queen Deluxe",
+        "Foto anterior": "Foto precedente",
+        "Foto seguinte": "Foto successiva",
+        "Escolher foto": "Scegli foto",
+        "Quarto do Apartamento Deluxe": "Camera dell'Appartamento Deluxe",
+        "Casa de banho do Apartamento Deluxe": "Bagno dell'Appartamento Deluxe",
+        "Zona de refeições do Apartamento Deluxe": "Zona pranzo dell'Appartamento Deluxe",
+        "Sala de estar do Apartamento Deluxe": "Soggiorno dell'Appartamento Deluxe",
+        "Lavatório da casa de banho do Apartamento Deluxe": "Lavabo del bagno dell'Appartamento Deluxe",
+        "Detalhe decorativo do Apartamento Deluxe": "Dettaglio decorativo dell'Appartamento Deluxe",
+        "Mesa preparada no Apartamento Deluxe": "Tavolo apparecchiato nell'Appartamento Deluxe",
+        "Cozinha do Apartamento Deluxe": "Cucina dell'Appartamento Deluxe",
+        "Cama do Apartamento Deluxe": "Letto dell'Appartamento Deluxe",
+        "Quarto Queen Deluxe com acesso à varanda": "Camera Queen Deluxe con accesso al balcone",
+        "Mesa posta no Quarto Queen Deluxe": "Tavolo apparecchiato nella Camera Queen Deluxe",
+        "Detalhe do acesso ao Quarto Queen Deluxe": "Dettaglio dell'accesso alla Camera Queen Deluxe",
+        "Detalhes do mobiliário no Quarto Queen Deluxe": "Dettagli degli arredi nella Camera Queen Deluxe",
+        "Zona de refeições do Quarto Queen Deluxe": "Zona pranzo della Camera Queen Deluxe",
+        "Lavatório do Quarto Queen Deluxe": "Lavabo della Camera Queen Deluxe",
+        "Chuveiro do Quarto Queen Deluxe": "Doccia della Camera Queen Deluxe",
+        "O alojamento fica em 9 Via Cavour, 73100 Lecce, Itália, e dispõe de duas opções: Apartamento Deluxe e Quarto Queen Deluxe.": "La struttura si trova in 9 Via Cavour, 73100 Lecce, Italia, e propone due opzioni: Appartamento Deluxe e Camera Queen Deluxe.",
+        "O pequeno-almoço está incluído. Há estacionamento, jardim, ar condicionado, Wi-Fi gratuito e quartos familiares.": "La prima colazione è inclusa. Sono disponibili parcheggio, giardino, aria condizionata, Wi-Fi gratuito e camere familiari.",
+        "Pequeno-almoço incluído na estadia.": "Prima colazione inclusa nel soggiorno.",
+        "Estacionamento, jardim, ar condicionado e Wi-Fi gratuito.": "Parcheggio, giardino, aria condizionata e Wi-Fi gratuito.",
+        "Opções familiares para viajar com crianças e grupos pequenos.": "Opzioni familiari per viaggiare con bambini e piccoli gruppi.",
+        "Estacionamento e jardim disponíveis para os hóspedes.": "Parcheggio e giardino disponibili per gli ospiti.",
+        "Ar condicionado, Wi-Fi gratuito e quartos familiares.": "Aria condizionata, Wi-Fi gratuito e camere familiari.",
+        "25 m² · com vista para a cidade, recomendado para até 3 pessoas.": "25 m² · vista sulla città, consigliato fino a 3 persone.",
+        "70 m² · apartamento completo, recomendado para 2 adultos e 2 crianças.": "70 m² · appartamento completo, consigliato per 2 adulti e 2 bambini.",
+        "1 cama de casal grande no quarto e 1 sofá-cama na sala de estar.": "1 letto matrimoniale queen-size nella camera e 1 divano letto nel soggiorno.",
+        "Ar condicionado, casa de banho no quarto, televisão de ecrã plano e Wi-Fi gratuito.": "Aria condizionata, bagno nella camera, TV a schermo piatto e Wi-Fi gratuito.",
+        "— a obra-prima do barroco local, célebre pela sua fachada exuberante esculpida em pedra.": "— il capolavoro del barocco locale, celebre per la sua facciata elaborata scolpita nella pietra.",
+        "— uma das praças mais cénicas de Itália, um pátio monumental envolto pela Catedral e pelo seu imponente campanário.": "— una delle piazze più suggestive d'Italia, un cortile monumentale circondato dalla Cattedrale e dal suo imponente campanile.",
+        "Interior elegante de hotel": "Interno elegante dell'hotel",
+        "Piazza del Duomo, em Lecce": "Piazza del Duomo, Lecce",
+        "Mar cristalino na costa do Salento": "Acque cristalline sulla costa del Salento",
+        "Formas de pagamento aceites": "Metodi di pagamento accettati",
+        "Mapa da Cavour Luxury Rooms em Lecce": "Mappa del Cavour Luxury Rooms a Lecce"
     },
     en: {
+        "Idioma": "Language",
+        "Foto: Evillz ·": "Photo: Evillz ·",
+        "“Piazza del Duomo, Lecce” · Foto:": "“Piazza del Duomo, Lecce” · Photo:",
+        "“Crystal clear water of Salento” por": "“Crystal clear water of Salento” by",
         "Sobre": "About", "Quartos": "Rooms", "Comodidades": "Amenities", "Contactos": "Contact", "Contactar": "Contact us",
         "Consultar disponibilidade": "Check availability", "Conhecer a estadia": "Discover the stay", "Ver acomodações": "View rooms",
         "Ver comodidades": "View amenities", "Explore": "Explore", "Encontre-nos": "Find us", "A casa": "The house",
@@ -187,9 +255,68 @@ const languageTranslations = {
         "Acomodações | Cavour Luxury Rooms, Lecce": "Rooms | Cavour Luxury Rooms, Lecce",
         "A casa | Cavour Luxury Rooms, Lecce": "The house | Cavour Luxury Rooms, Lecce",
         "Comodidades | Cavour Luxury Rooms, Lecce": "Amenities | Cavour Luxury Rooms, Lecce",
-        "Contactos | Cavour Luxury Rooms, Lecce": "Contact | Cavour Luxury Rooms, Lecce"
+        "Contactos | Cavour Luxury Rooms, Lecce": "Contact | Cavour Luxury Rooms, Lecce",
+        "Todas as crianças são bem-vindas. A partir dos 6 anos aplicam-se tarifas de adulto. Para crianças com menos de 6 anos, selecione uma tarifa com a ocupação infantil indicada para garantir o preço correto.": "All children are welcome. From 6 years old, adult rates apply. For children under 6, select a rate with the child occupancy shown to ensure the correct price.",
+        "Dos 0 aos 2 anos, há berço mediante pedido por € 10 por criança, por noite. O valor não está incluído no total e é pago durante a estadia. A disponibilidade e o número de berços dependem da opção selecionada. Não há camas extra; todos os berços estão sujeitos a disponibilidade.": "From 0 to 2 years, a cot is available on request for €10 per child per night. The fee is not included in the total and is paid during the stay. Availability and the number of cots depend on the option selected. No extra beds are available; all cots are subject to availability.",
+        "Não é permitido fumar, nem realizar festas ou eventos. O período de repouso é das 00:00 às 08:00; pedimos aos hóspedes que não façam barulho durante esse horário.": "Smoking and parties or events are not permitted. Quiet hours are from 00:00 to 08:00; guests are asked not to make noise during this period.",
+        "As condições variam consoante o tipo de alojamento. Consulte as": "Conditions vary according to the accommodation type. Please consult",
+        "condições aplicáveis a cada opção": "the conditions applicable to each option",
+        "ao selecionar a sua estadia.": "when selecting your stay.",
+        "Nota de 9,8/10 no Booking.com, informada para o alojamento.": "Rated 9.8/10 on Booking.com for the property.",
+        "A poucos minutos a pé do Cavour Luxury Rooms, mergulhe nos dois maiores ícones da cidade:.": "A few minutes' walk from Cavour Luxury Rooms, discover the two greatest icons of the city:",
+        "Conhecida como a \"Florença do Sul\", Lecce encanta pela sua história milenar — das raízes romanas ao esplendor dos séculos XVII e XVIII, quando a pedra calcária dourada local deu vida ao inconfundível Barroco Leccese.": "Known as the \"Florence of the South\", Lecce enchants visitors with its thousand-year history — from Roman roots to the splendour of the 17th and 18th centuries, when local golden limestone gave rise to distinctive Lecce Baroque.",
+        "Piazza del Duomo:": "Piazza del Duomo:",
+        "Basílica de Santa Croce:": "Basilica of Santa Croce:",
+        "1 cama de casal grande e 1 sofá-cama na sala de estar.": "1 king-size bed and 1 sofa bed in the living room.",
+        "1 cama de casal grande e 1 futon.": "1 king-size bed and 1 futon.",
+        "70 m² · apartamento completo · recomendado para 2 adultos e 2 crianças.": "70 m² · complete apartment · recommended for 2 adults and 2 children.",
+        "25 m² · vista para a cidade · recomendado para até 3 pessoas.": "25 m² · city view · recommended for up to 3 people.",
+        "Navegação do rodapé": "Footer navigation",
+        "Fotos do Apartamento Deluxe": "Deluxe Apartment photos",
+        "Fotos do Quarto Queen Deluxe": "Deluxe Queen Room photos",
+        "Foto anterior": "Previous photo",
+        "Foto seguinte": "Next photo",
+        "Escolher foto": "Choose photo",
+        "Quarto do Apartamento Deluxe": "Deluxe Apartment room",
+        "Casa de banho do Apartamento Deluxe": "Deluxe Apartment bathroom",
+        "Zona de refeições do Apartamento Deluxe": "Deluxe Apartment dining area",
+        "Sala de estar do Apartamento Deluxe": "Deluxe Apartment living room",
+        "Lavatório da casa de banho do Apartamento Deluxe": "Deluxe Apartment bathroom sink",
+        "Detalhe decorativo do Apartamento Deluxe": "Decorative detail in the Deluxe Apartment",
+        "Mesa preparada no Apartamento Deluxe": "Set table in the Deluxe Apartment",
+        "Cozinha do Apartamento Deluxe": "Deluxe Apartment kitchen",
+        "Cama do Apartamento Deluxe": "Deluxe Apartment bed",
+        "Quarto Queen Deluxe com acesso à varanda": "Deluxe Queen Room with balcony access",
+        "Mesa posta no Quarto Queen Deluxe": "Set table in the Deluxe Queen Room",
+        "Detalhe do acesso ao Quarto Queen Deluxe": "Detail of the Deluxe Queen Room entrance",
+        "Detalhes do mobiliário no Quarto Queen Deluxe": "Furniture details in the Deluxe Queen Room",
+        "Zona de refeições do Quarto Queen Deluxe": "Dining area in the Deluxe Queen Room",
+        "Lavatório do Quarto Queen Deluxe": "Deluxe Queen Room washbasin",
+        "Chuveiro do Quarto Queen Deluxe": "Deluxe Queen Room shower",
+        "O alojamento fica em 9 Via Cavour, 73100 Lecce, Itália, e dispõe de duas opções: Apartamento Deluxe e Quarto Queen Deluxe.": "The property is at 9 Via Cavour, 73100 Lecce, Italy, and offers two options: Deluxe Apartment and Deluxe Queen Room.",
+        "O pequeno-almoço está incluído. Há estacionamento, jardim, ar condicionado, Wi-Fi gratuito e quartos familiares.": "Breakfast is included. Parking, garden, air conditioning, free Wi-Fi and family rooms are available.",
+        "Pequeno-almoço incluído na estadia.": "Breakfast included in the stay.",
+        "Estacionamento, jardim, ar condicionado e Wi-Fi gratuito.": "Parking, garden, air conditioning and free Wi-Fi.",
+        "Opções familiares para viajar com crianças e grupos pequenos.": "Family options for travelling with children and small groups.",
+        "Estacionamento e jardim disponíveis para os hóspedes.": "Parking and garden available for guests.",
+        "Ar condicionado, Wi-Fi gratuito e quartos familiares.": "Air conditioning, free Wi-Fi and family rooms.",
+        "25 m² · com vista para a cidade, recomendado para até 3 pessoas.": "25 m² · city view, recommended for up to 3 people.",
+        "70 m² · apartamento completo, recomendado para 2 adultos e 2 crianças.": "70 m² · complete apartment, recommended for 2 adults and 2 children.",
+        "1 cama de casal grande no quarto e 1 sofá-cama na sala de estar.": "1 king-size bed in the bedroom and 1 sofa bed in the living room.",
+        "Ar condicionado, casa de banho no quarto, televisão de ecrã plano e Wi-Fi gratuito.": "Air conditioning, private bathroom, flat-screen TV and free Wi-Fi.",
+        "— a obra-prima do barroco local, célebre pela sua fachada exuberante esculpida em pedra.": "— the masterpiece of local Baroque, famous for its exuberant stone-carved façade.",
+        "— uma das praças mais cénicas de Itália, um pátio monumental envolto pela Catedral e pelo seu imponente campanário.": "— one of Italy's most scenic squares, a monumental courtyard surrounded by the Cathedral and its imposing bell tower.",
+        "Interior elegante de hotel": "Elegant hotel interior",
+        "Piazza del Duomo, em Lecce": "Piazza del Duomo in Lecce",
+        "Mar cristalino na costa do Salento": "Crystal-clear water on the Salento coast",
+        "Formas de pagamento aceites": "Accepted payment methods",
+        "Mapa da Cavour Luxury Rooms em Lecce": "Cavour Luxury Rooms map in Lecce"
     },
     es: {
+        "Idioma": "Idioma",
+        "Foto: Evillz ·": "Foto: Evillz ·",
+        "“Piazza del Duomo, Lecce” · Foto:": "“Piazza del Duomo, Lecce” · Foto:",
+        "“Crystal clear water of Salento” por": "“Agua cristalina de Salento” por",
         "Sobre": "Sobre nosotros", "Quartos": "Habitaciones", "Comodidades": "Servicios", "Contactos": "Contactos", "Contactar": "Contactar",
         "Consultar disponibilidade": "Consultar disponibilidad", "Conhecer a estadia": "Conocer la estancia", "Ver acomodações": "Ver alojamientos",
         "Ver comodidades": "Ver servicios", "Explore": "Explorar", "Encontre-nos": "Encuentranos", "A casa": "La casa",
@@ -247,7 +374,62 @@ const languageTranslations = {
         "Acomodações | Cavour Luxury Rooms, Lecce": "Alojamientos | Cavour Luxury Rooms, Lecce",
         "A casa | Cavour Luxury Rooms, Lecce": "La casa | Cavour Luxury Rooms, Lecce",
         "Comodidades | Cavour Luxury Rooms, Lecce": "Servicios | Cavour Luxury Rooms, Lecce",
-        "Contactos | Cavour Luxury Rooms, Lecce": "Contactos | Cavour Luxury Rooms, Lecce"
+        "Contactos | Cavour Luxury Rooms, Lecce": "Contactos | Cavour Luxury Rooms, Lecce",
+        "Todas as crianças são bem-vindas. A partir dos 6 anos aplicam-se tarifas de adulto. Para crianças com menos de 6 anos, selecione uma tarifa com a ocupação infantil indicada para garantir o preço correto.": "Todos los niños son bienvenidos. A partir de los 6 años se aplican tarifas de adulto. Para niños menores de 6 años, seleccione una tarifa con la ocupación infantil indicada para garantizar el precio correcto.",
+        "Dos 0 aos 2 anos, há berço mediante pedido por € 10 por criança, por noite. O valor não está incluído no total e é pago durante a estadia. A disponibilidade e o número de berços dependem da opção selecionada. Não há camas extra; todos os berços estão sujeitos a disponibilidade.": "De 0 a 2 años, hay una cuna disponible previa solicitud por 10 € por niño y noche. El importe no está incluido en el total y se paga durante la estancia. La disponibilidad y el número de cunas dependen de la opción seleccionada. No hay camas adicionales; todas las cunas están sujetas a disponibilidad.",
+        "Não é permitido fumar, nem realizar festas ou eventos. O período de repouso é das 00:00 às 08:00; pedimos aos hóspedes que não façam barulho durante esse horário.": "No está permitido fumar ni organizar fiestas o eventos. El horario de descanso es de 00:00 a 08:00; pedimos a los huéspedes que no hagan ruido durante ese periodo.",
+        "As condições variam consoante o tipo de alojamento. Consulte as": "Las condiciones varían según el tipo de alojamiento. Consulte",
+        "condições aplicáveis a cada opção": "las condiciones aplicables a cada opción",
+        "ao selecionar a sua estadia.": "al seleccionar su estancia.",
+        "Nota de 9,8/10 no Booking.com, informada para o alojamento.": "Puntuación de 9,8/10 en Booking.com para el alojamiento.",
+        "A poucos minutos a pé do Cavour Luxury Rooms, mergulhe nos dois maiores ícones da cidade:.": "A pocos minutos a pie de Cavour Luxury Rooms, descubra los dos principales iconos de la ciudad:",
+        "Conhecida como a \"Florença do Sul\", Lecce encanta pela sua história milenar — das raízes romanas ao esplendor dos séculos XVII e XVIII, quando a pedra calcária dourada local deu vida ao inconfundível Barroco Leccese.": "Conocida como la \"Florencia del Sur\", Lecce cautiva con su historia milenaria — desde sus raíces romanas hasta el esplendor de los siglos XVII y XVIII, cuando la piedra caliza dorada local dio vida al inconfundible barroco leccese.",
+        "Piazza del Duomo:": "Piazza del Duomo:",
+        "Basílica de Santa Croce:": "Basílica de Santa Croce:",
+        "1 cama de casal grande e 1 sofá-cama na sala de estar.": "1 cama doble extragrande y 1 sofá cama en la sala.",
+        "1 cama de casal grande e 1 futon.": "1 cama doble extragrande y 1 futón.",
+        "70 m² · apartamento completo · recomendado para 2 adultos e 2 crianças.": "70 m² · apartamento completo · recomendado para 2 adultos y 2 niños.",
+        "25 m² · vista para a cidade · recomendado para até 3 pessoas.": "25 m² · vista a la ciudad · recomendado para hasta 3 personas.",
+        "Navegação do rodapé": "Navegación del pie de página",
+        "Fotos do Apartamento Deluxe": "Fotos del Apartamento Deluxe",
+        "Fotos do Quarto Queen Deluxe": "Fotos de la Habitación Queen Deluxe",
+        "Foto anterior": "Foto anterior",
+        "Foto seguinte": "Foto siguiente",
+        "Escolher foto": "Elegir foto",
+        "Quarto do Apartamento Deluxe": "Habitación del Apartamento Deluxe",
+        "Casa de banho do Apartamento Deluxe": "Baño del Apartamento Deluxe",
+        "Zona de refeições do Apartamento Deluxe": "Zona de comedor del Apartamento Deluxe",
+        "Sala de estar do Apartamento Deluxe": "Sala del Apartamento Deluxe",
+        "Lavatório da casa de banho do Apartamento Deluxe": "Lavabo del baño del Apartamento Deluxe",
+        "Detalhe decorativo do Apartamento Deluxe": "Detalle decorativo del Apartamento Deluxe",
+        "Mesa preparada no Apartamento Deluxe": "Mesa preparada en el Apartamento Deluxe",
+        "Cozinha do Apartamento Deluxe": "Cocina del Apartamento Deluxe",
+        "Cama do Apartamento Deluxe": "Cama del Apartamento Deluxe",
+        "Quarto Queen Deluxe com acesso à varanda": "Habitación Queen Deluxe con acceso al balcón",
+        "Mesa posta no Quarto Queen Deluxe": "Mesa preparada en la Habitación Queen Deluxe",
+        "Detalhe do acesso ao Quarto Queen Deluxe": "Detalle del acceso a la Habitación Queen Deluxe",
+        "Detalhes do mobiliário no Quarto Queen Deluxe": "Detalles del mobiliario de la Habitación Queen Deluxe",
+        "Zona de refeições do Quarto Queen Deluxe": "Zona de comedor de la Habitación Queen Deluxe",
+        "Lavatório do Quarto Queen Deluxe": "Lavabo de la Habitación Queen Deluxe",
+        "Chuveiro do Quarto Queen Deluxe": "Ducha de la Habitación Queen Deluxe",
+        "O alojamento fica em 9 Via Cavour, 73100 Lecce, Itália, e dispõe de duas opções: Apartamento Deluxe e Quarto Queen Deluxe.": "El alojamiento está en 9 Via Cavour, 73100 Lecce, Italia, y ofrece dos opciones: Apartamento Deluxe y Habitación Queen Deluxe.",
+        "O pequeno-almoço está incluído. Há estacionamento, jardim, ar condicionado, Wi-Fi gratuito e quartos familiares.": "El desayuno está incluido. Hay aparcamiento, jardín, aire acondicionado, Wi-Fi gratuito y habitaciones familiares.",
+        "Pequeno-almoço incluído na estadia.": "Desayuno incluido en la estancia.",
+        "Estacionamento, jardim, ar condicionado e Wi-Fi gratuito.": "Aparcamiento, jardín, aire acondicionado y Wi-Fi gratuito.",
+        "Opções familiares para viajar com crianças e grupos pequenos.": "Opciones familiares para viajar con niños y grupos pequeños.",
+        "Estacionamento e jardim disponíveis para os hóspedes.": "Aparcamiento y jardín disponibles para los huéspedes.",
+        "Ar condicionado, Wi-Fi gratuito e quartos familiares.": "Aire acondicionado, Wi-Fi gratuito y habitaciones familiares.",
+        "25 m² · com vista para a cidade, recomendado para até 3 pessoas.": "25 m² · con vistas a la ciudad, recomendado para hasta 3 personas.",
+        "70 m² · apartamento completo, recomendado para 2 adultos e 2 crianças.": "70 m² · apartamento completo, recomendado para 2 adultos y 2 niños.",
+        "1 cama de casal grande no quarto e 1 sofá-cama na sala de estar.": "1 cama doble extragrande en la habitación y 1 sofá cama en la sala.",
+        "Ar condicionado, casa de banho no quarto, televisão de ecrã plano e Wi-Fi gratuito.": "Aire acondicionado, baño privado, televisión de pantalla plana y Wi-Fi gratuito.",
+        "— a obra-prima do barroco local, célebre pela sua fachada exuberante esculpida em pedra.": "— la obra maestra del barroco local, famosa por su exuberante fachada tallada en piedra.",
+        "— uma das praças mais cénicas de Itália, um pátio monumental envolto pela Catedral e pelo seu imponente campanário.": "— una de las plazas más pintorescas de Italia, un patio monumental rodeado por la Catedral y su imponente campanario.",
+        "Interior elegante de hotel": "Interior elegante de hotel",
+        "Piazza del Duomo, em Lecce": "Piazza del Duomo en Lecce",
+        "Mar cristalino na costa do Salento": "Aguas cristalinas en la costa de Salento",
+        "Formas de pagamento aceites": "Métodos de pago aceptados",
+        "Mapa da Cavour Luxury Rooms em Lecce": "Mapa de Cavour Luxury Rooms en Lecce"
     }
 };
 
@@ -262,8 +444,28 @@ while (walker.nextNode()) {
     originalTextNodes.set(text, text.textContent.trim());
 }
 
+const translatableAttributes = ["alt", "aria-label", "title", "data-alt"];
+const originalAttributes = new WeakMap();
+document.querySelectorAll("[alt], [aria-label], [title], [data-alt]").forEach((element) => {
+    const originals = {};
+    translatableAttributes.forEach((attribute) => {
+        if (element.hasAttribute(attribute)) originals[attribute] = element.getAttribute(attribute);
+    });
+    originalAttributes.set(element, originals);
+});
+
 function applyLanguage(language) {
     const translations = languageTranslations[language] || {};
+    document.querySelectorAll("[alt], [aria-label], [title], [data-alt]").forEach((element) => {
+        const originals = originalAttributes.get(element) || {};
+        translatableAttributes.forEach((attribute) => {
+            if (!originals[attribute]) return;
+            element.setAttribute(
+                attribute,
+                language === "pt" ? originals[attribute] : (translations[originals[attribute]] || originals[attribute])
+            );
+        });
+    });
     document.querySelectorAll("[data-i18n]").forEach((element) => {
         const original = element.dataset.i18n;
         element.textContent = language === "pt" ? original : (translations[original] || original);

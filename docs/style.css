@@ -314,13 +314,13 @@ a {
 }
 
 .page-hero {
-    min-height: 300px;
+    min-height: clamp(455px, calc(100vh - 78px), 820px);
     display: flex;
-    align-items: flex-end;
-    padding: 48px 7%;
+    align-items: center;
+    padding: 64px max(8%, calc((100% - 1600px) / 2));
     background:
         linear-gradient(90deg, rgba(52, 40, 32, 0.78), rgba(52, 40, 32, 0.05)),
-        var(--page-image) center/cover no-repeat;
+        var(--page-image) center 55%/cover no-repeat;
     color: white;
 }
 
@@ -1046,12 +1046,16 @@ a {
 
 @media (max-width: 900px) {
     .navbar,
-    .page-hero,
     .content-section,
     .about,
     .rooms-preview,
     .booking-strip {
         width: calc(100% - 32px);
+    }
+    .page-hero {
+        width: 100%;
+        min-height: 430px;
+        padding: 48px 7%;
     }
     .hero {
         width: 100%;
@@ -1133,12 +1137,14 @@ a {
 
 @media (max-width: 600px) {
     .navbar,
-    .page-hero,
     .content-section,
     .about,
     .rooms-preview,
     .booking-strip {
         width: calc(100% - 20px);
+    }
+    .page-hero {
+        width: 100%;
     }
     .hero {
         width: 100%;
@@ -1183,8 +1189,8 @@ a {
     }
 
     .page-hero {
-        min-height: 260px;
-        padding: 36px 24px;
+        min-height: 410px;
+        padding: 42px 24px;
     }
 
     .page-hero h1 {
